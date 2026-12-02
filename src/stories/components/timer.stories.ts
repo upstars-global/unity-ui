@@ -2,8 +2,9 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import dayjs, { type Dayjs } from 'dayjs'
 import utc from 'dayjs/plugin/utc'
 import { computed } from 'vue'
+import UiIcon from '../../components/icon/UiIcon.vue'
 import UiTimer from '../../components/timer/UiTimer.vue'
-import type { UiTimerLabels } from '../../components/timer/types'
+import type { TimerVariant } from '../../components/timer/types'
 
 dayjs.extend(utc)
 
@@ -11,7 +12,6 @@ type TimerStoryArgs = {
   startLabel: string
   finishLabel: string
   expiredLabel: string
-  labels: UiTimerLabels
   enableStartAt: boolean
   startAt?: number
   finishAt: number
@@ -33,12 +33,6 @@ const meta = {
     startLabel: 'Starts in:',
     finishLabel: 'Finishes in:',
     expiredLabel: 'Event is over',
-    labels: {
-      d: 'd',
-      h: 'h',
-      m: 'm',
-      s: 's',
-    },
     enableStartAt: true,
     startAt: toTimestamp(createTimerValue(6 * 60 * 60 * 1000)),
     finishAt: toTimestamp(createTimerValue((24 * 60 * 60 * 1000) + (23 * 60 * 60 * 1000))),
@@ -88,112 +82,77 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Playground: Story = {
-  render: (args) => ({
-    components: { UiTimer },
-    setup() {
-      return {
-        args,
-        timerConfig: computed(() => ({
-          startAt: args.enableStartAt && args.startAt ? {
-            label: args.startLabel,
-            value: dayjs.utc(args.startAt),
-          } : undefined,
-          finishAt: {
-            label: args.finishLabel,
-            value: dayjs.utc(args.finishAt),
-          },
-          expired: {
-            label: args.expiredLabel,
-          },
-        })),
-      }
-    },
-    template: `
-      <div class="bg-page-deep p-16">
-        <div class="flex gap-8">
-          <div class="space-y-2">
-            <div class="text-xs font-medium uppercase text-page-primary">filled</div>
-            <div class="inline-flex rounded-2xl border border-white/10 bg-white p-8">
-              <UiTimer
-                variant="filled"
-                :config="timerConfig"
-                :labels="args.labels"
-              />
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <div class="text-xs font-medium uppercase text-page-primary">ghost</div>
-            <div class="inline-flex rounded-2xl bg-page-surface p-8">
-              <UiTimer
-                variant="ghost"
-                :config="timerConfig"
-                :labels="args.labels"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    `,
-  }),
+type BackgroundSection = {
+  name: string
+  variants: TimerVariant[]
+  class?: string
+  style?: string
 }
 
-export const VariantsMatrix: Story = {
-  parameters: {
-    controls: { disable: true },
+const BACKGROUND_SECTIONS: BackgroundSection[] = [
+  { name: 'Deep', variants: ['filled', 'ghost'], class: 'bg-page-deep' },
+  { name: 'Surface-alt', variants: ['filled', 'ghost'], class: 'bg-page-surface-alt' },
+  { name: 'Surface', variants: ['filled', 'ghost'], class: 'bg-page-surface' },
+  { name: 'Secondary-300', variants: ['elevated'], class: 'bg-secondary-300' },
+  {
+    name: 'Gradient',
+    variants: ['elevated'],
+    style: 'background: linear-gradient(90deg, var(--gradient-gr-2-color-1) 0%, var(--gradient-gr-2-color-2) 100%)',
   },
-  render: () => ({
-    components: { UiTimer },
+]
+
+export const OnBackgrounds: Story = {
+  parameters: {
+    layout: 'fullscreen',
+  },
+  render: (args) => ({
+    components: { UiTimer, UiIcon },
     setup() {
+      const stateConfigs = computed(() => {
+        const finishAt = {
+          label: args.finishLabel,
+          value: dayjs.utc(args.finishAt),
+        }
+        const expired = { label: args.expiredLabel }
+        const hasStartAt = Boolean(args.enableStartAt && args.startAt)
+
+        return [
+          // The start phase exists only when startAt is enabled.
+          ...(hasStartAt
+            ? [{ startAt: { label: args.startLabel, value: dayjs.utc(args.startAt) }, finishAt, expired }]
+            : []),
+          { finishAt, expired },
+          { finishAt: { label: args.finishLabel, value: createTimerValue(-5 * 60 * 1000) }, expired },
+        ]
+      })
+
       return {
-        startConfig: {
-          startAt: {
-            label: 'Starts in:',
-            value: createTimerValue((24 * 60 * 60 * 1000) + (23 * 60 * 60 * 1000)),
-          },
-          finishAt: {
-            label: 'Finishes in:',
-            value: createTimerValue((48 * 60 * 60 * 1000) + (23 * 60 * 60 * 1000)),
-          },
-          expired: {
-            label: 'Event is over',
-          },
-        },
-        finishConfig: {
-          finishAt: {
-            label: 'Finishes in:',
-            value: createTimerValue((10 * 60 * 60 * 1000) + (12 * 60 * 1000)),
-          },
-          expired: {
-            label: 'Event is over',
-          },
-        },
-        overConfig: {
-          finishAt: {
-            label: 'Finishes in:',
-            value: createTimerValue(-5 * 60 * 1000),
-          },
-          expired: {
-            label: 'Event is over',
-          },
-        },
+        args,
+        sections: BACKGROUND_SECTIONS,
+        stateConfigs,
       }
     },
     template: `
-      <div class="space-y-6 bg-page-deep p-6">
-        <div class="text-xs font-medium uppercase text-white">filled</div>
-        <section class="flex gap-2 rounded-2xl border border-white/10 bg-page-surface-alt p-4">
-          <UiTimer :config="startConfig" />
-          <UiTimer :config="finishConfig" />
-          <UiTimer :config="overConfig" />
-        </section>
-
-        <div class="text-xs font-medium uppercase text-white">ghost</div>
-        <section class="flex gap-2 rounded-2xl bg-page-surface p-4">
-          <UiTimer :config="startConfig" variant="ghost" />
-          <UiTimer :config="finishConfig" variant="ghost" />
-          <UiTimer :config="overConfig" variant="ghost" />
+      <div class="flex">
+        <section
+          v-for="section in sections"
+          :key="section.name"
+          class="relative flex flex-col gap-8 p-32"
+          :class="section.class"
+          :style="section.style"
+        >
+          <template v-for="variant in section.variants" :key="variant">
+            <div class="flex flex-col items-start gap-16">
+              <UiTimer
+                v-for="(config, index) in stateConfigs"
+                :key="index"
+                :variant="variant"
+                :config="config"
+                icon-name="line_loader"
+              >
+              </UiTimer>
+            </div>
+          </template>
         </section>
       </div>
     `,

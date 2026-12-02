@@ -74,7 +74,7 @@ export const Overview: Story = {
               </p>
             </div>
 
-            <UiBadge variant="navigation-default">
+            <UiBadge type="brand">
               viewport: {{ width }}px
             </UiBadge>
           </div>
@@ -83,7 +83,7 @@ export const Overview: Story = {
             <UiBadge
               v-for="breakpoint in breakpoints"
               :key="breakpoint.name"
-              :variant="width >= breakpoint.min ? 'navigation-default' : 'neutral'"
+              :type="width >= breakpoint.min ? 'brand' : 'standart'"
             >
               {{ breakpoint.name }} · {{ breakpoint.min }}+
             </UiBadge>

@@ -118,7 +118,7 @@ function close() {
         <template #title>
           <span class="inline-flex max-w-full items-center gap-8">
             <span class="truncate">{{ modal.title }}</span>
-            <UiBadge variant="navigation-new" label="NEW" />
+            <UiBadge type="accent" label="NEW" />
           </span>
         </template>
       </UiModalHeaderDefault>
@@ -144,8 +144,8 @@ function close() {
         v-if="contentVariant !== 'sections'"
         class="flex flex-wrap gap-8"
       >
-        <UiBadge variant="status-success" label="ACTIVE" />
-        <UiBadge variant="navigation-new" label="NEW" />
+        <UiBadge type="primary" state="success" label="ACTIVE" />
+        <UiBadge type="accent" label="NEW" />
       </div>
 
       <div
@@ -193,7 +193,8 @@ function close() {
           <span class="flex items-center gap-8">
             <span class="text-caption text-page-secondary">{{ item.amount }}</span>
             <UiBadge
-              :variant="item.done ? 'status-success' : 'status-warning'"
+              type="primary"
+              :state="item.done ? 'success' : 'pending'"
               :label="item.done ? 'DONE' : 'PENDING'"
             />
           </span>

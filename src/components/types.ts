@@ -1,10 +1,8 @@
 import type { ButtonUiOptimized } from './button/theme';
-import type { BadgeUiOptimized } from './badge/theme';
 import type { CardUiOptimized } from './card/theme';
 import type { InlineActionNotificationUiOptimized } from './notifications/inlineActionNotification/theme';
 import type { LinkUiOptimized } from "./link/theme";
 import type { TabsUiOptimized } from './tabs/theme';
-import type { TimerUiOptimized } from './timer/theme';
 import type { TooltipUiOptimized } from './tooltip/theme';
 import type { AccordionUiOptimized } from './accordion/theme';
 import type {FaqUiOptimized} from "./faq/theme.ts";
@@ -26,7 +24,6 @@ export interface AppConfig<TIconName extends string = string> {
   allIcons?: UiIconsGroups<TIconName>
   components: {
     accordion?: AccordionUiOptimized
-    badge?: BadgeUiOptimized
     button?: ButtonUiOptimized
     card?: CardUiOptimized
     inlineActionNotification?: InlineActionNotificationUiOptimized
@@ -34,7 +31,6 @@ export interface AppConfig<TIconName extends string = string> {
     inlineNotification?: InlineNotificationUiOptimized
     link?: LinkUiOptimized
     tabs?: TabsUiOptimized
-    timer?: TimerUiOptimized
     tooltip?: TooltipUiOptimized
     faq?: FaqUiOptimized
     readMore?: ReadMoreUiOptimized
