@@ -1,11 +1,9 @@
 import type { AppConfig } from '../../components/types';
 import accordionTheme from './components/accordion/theme.generated';
-import badgeTheme from './components/badge/theme.generated';
 import buttonTheme from './components/button/theme.generated';
 import cardTheme from './components/card/theme.generated';
 import linkTheme from './components/link/theme.generated';
 import tabsTheme from './components/tabs/theme.generated';
-import timerTheme from './components/timer/theme.generated';
 import tooltipTheme from './components/tooltip/theme.generated';
 import faqTheme from './components/faq/theme.generated';
 import readMoreTheme from './components/readMore/theme.generated';
@@ -25,7 +23,6 @@ const appConfig: AppConfig<UiIconName> = {
   allIcons: allIcons,
   components: {
     accordion: accordionTheme,
-    badge: badgeTheme,
     button: buttonTheme,
     card: cardTheme,
     inlineActionNotification: inlineActionNotificationTheme,
@@ -33,7 +30,6 @@ const appConfig: AppConfig<UiIconName> = {
     inlineNotification: inlineNotificationTheme,
     link: linkTheme,
     tabs: tabsTheme,
-    timer: timerTheme,
     tooltip: tooltipTheme,
     faq: faqTheme,
     readMore: readMoreTheme,

@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, useAttrs, useSlots } from 'vue'
-import { useAppConfig } from '../../composables/useAppConfig'
-import { flattenClasses } from '../../helpers/flattenClasses'
+import { computed, useAttrs } from 'vue'
+import UiIcon from '../icon/UiIcon.vue'
 import {
-  BADGE_DEFAULT_VARIANT,
-  type BadgeVariant,
+  BADGE_DEFAULT_STATE,
+  BADGE_DEFAULT_TYPE,
+  type BadgeState,
+  type BadgeType,
   type UiBadgeProps,
   type UiBadgeSlots,
 } from './types'
@@ -16,30 +17,39 @@ defineOptions({
 
 const props = withDefaults(defineProps<UiBadgeProps>(), {
   label: 'STATUS',
-  variant: BADGE_DEFAULT_VARIANT,
+  type: BADGE_DEFAULT_TYPE,
+  state: BADGE_DEFAULT_STATE,
 })
 
 defineSlots<UiBadgeSlots>()
 
-const appConfig = useAppConfig()
 const attrs = useAttrs()
-const badgeTheme = appConfig.components?.badge
 
-if (!badgeTheme) {
-  throw new Error('[UnityUI] Badge theme is not provided in appConfig.components.badge.')
+// Full class names must stay literal so Tailwind keeps them in the generated component CSS.
+const TYPE_CLASSES: Record<BadgeType, string> = {
+  standart: 'ui-badge--md ui-badge--standart',
+  elevated: 'ui-badge--md ui-badge--elevated',
+  personal: 'ui-badge--md ui-badge--personal',
+  brand: 'ui-badge--sm ui-badge--brand',
+  accent: 'ui-badge--sm ui-badge--accent',
+  primary: 'ui-badge--sm ui-badge--primary',
+  secondary: 'ui-badge--sm ui-badge--secondary',
+}
+const STATE_CLASSES: Record<BadgeState, string> = {
+  info: 'ui-badge--info',
+  pending: 'ui-badge--pending',
+  success: 'ui-badge--success',
+  error: 'ui-badge--error',
 }
 
-const normalizedVariant = computed<BadgeVariant>(() => props.variant ?? BADGE_DEFAULT_VARIANT)
-const sizeConfig = computed(() => badgeTheme.size.default)
-const rootClasses = computed(() => {
-  return flattenClasses(
-    badgeTheme.base,
-    sizeConfig.value.container,
-    badgeTheme.variant[normalizedVariant.value],
-  )
-})
-const labelClasses = computed(() => {
-  return flattenClasses(badgeTheme.slots.label, sizeConfig.value.label)
+const typeClasses = computed(() => {
+  const type = props.type ?? BADGE_DEFAULT_TYPE
+  const isStatusType = type === 'primary' || type === 'secondary'
+
+  return [
+    TYPE_CLASSES[type],
+    isStatusType ? STATE_CLASSES[props.state ?? BADGE_DEFAULT_STATE] : '',
+  ]
 })
 const attributes = computed(() => {
   const { class: _class, ...rest } = attrs
@@ -51,13 +61,31 @@ const attributes = computed(() => {
 <template>
   <span
       class="ui-badge"
-      :class="[rootClasses, attrs.class]"
+      :class="[typeClasses, attrs.class]"
       v-bind="attributes"
   >
-    <span :class="labelClasses">
+    <span
+      v-if="leadingIcon"
+      class="ui-badge__icon ui-badge__icon--leading"
+    >
+      <UiIcon
+        :name="leadingIcon"
+        size="full"
+      />
+    </span>
+    <span class="ui-badge__label">
       <slot>
         {{ label }}
       </slot>
+    </span>
+    <span
+      v-if="trailingIcon"
+      class="ui-badge__icon ui-badge__icon--trailing"
+    >
+      <UiIcon
+        :name="trailingIcon"
+        size="full"
+      />
     </span>
   </span>
 </template>

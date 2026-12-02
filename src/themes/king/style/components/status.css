@@ -1,0 +1,18 @@
+:root[data-product="king"] {
+    --component-status-height: var(--spacing-16);
+    --component-status-primary-radius: var(--radius-8);
+
+    --component-status-primary-info-bg: rgb(var(--color-primary-300));
+    --component-status-primary-info-fg: var(--component-badge-brand-fg);
+    --component-status-primary-pending-bg: var(--color-warning-100-10);
+    --component-status-primary-pending-fg: var(--fg-page-status-warning);
+    --component-status-primary-success-bg: var(--color-success-100-10);
+    --component-status-primary-success-fg: var(--fg-page-status-success);
+    --component-status-primary-error-bg: var(--color-error-100-10);
+    --component-status-primary-error-fg: var(--fg-page-status-error);
+
+    --component-status-secondary-fg-info: var(--fg-page-secondary);
+    --component-status-secondary-fg-pending: var(--fg-page-status-warning);
+    --component-status-secondary-fg-success: var(--fg-page-status-success);
+    --component-status-secondary-fg-error: var(--fg-page-status-error);
+}

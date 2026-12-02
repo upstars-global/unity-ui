@@ -1,19 +1,21 @@
-:root[data-product="king"] {
-    --component-badge-height: 1rem;
-    --component-badge-padding-x: 0.5rem;
-    --radius-badge: var(--radius-full);
+/* Generated from local Figma variables and paint styles. Do not edit manually. */
 
-    --component-badge-navigation-fg: var(--color-white);
-    --component-badge-navigation-bg-default: var(--color-primary-300);
-    --component-badge-navigation-bg-new: var(--color-error-100);
-    --component-badge-neutral-bg: var(--color-neutral-800-10);
-    --component-badge-neutral-fg: var(--color-neutral-800);
-    --component-badge-personal-fg: var(--color-neutral-800);
-    --component-badge-status-fg: var(--color-white);
-    --component-badge-status-bg-error: var(--color-error-100);
-    --component-badge-status-bg-success: var(--color-success-100);
-    --component-badge-status-bg-warning: var(--color-warning-100);
-    --component-badge-timer-bg: var(--color-neutral-800-10);
-    --component-badge-timer-fg-primary: var(--color-neutral-800);
-    --component-badge-timer-fg-secondary: var(--fg-page-secondary);
+:root[data-product="king"] {
+  /* Foreground / Background */
+  --component-badge-accent-bg: var(--color-error-100);
+  --component-badge-accent-fg: var(--color-white);
+  --component-badge-brand-bg: var(--color-primary-300);
+  --component-badge-brand-fg: var(--color-white);
+  --component-badge-elevated-bg: var(--color-primary-50);
+  --component-badge-elevated-fg: var(--fg-page-primary);
+  --component-badge-personal-fg: var(--fg-page-primary);
+  --component-badge-standart-bg: var(--color-white);
+  --component-badge-standart-fg: var(--fg-page-primary);
+
+  /* Sizes */
+  --component-badge-accent-radius: var(--radius-full);
+  --component-badge-brand-radius: var(--radius-full);
+  --component-badge-height-md: var(--spacing-20);
+  --component-badge-height-sm: var(--spacing-16);
+  --component-badge-radius: var(--radius-8);
 }
