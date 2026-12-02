@@ -31,7 +31,11 @@ export const Playground: Story = {
     },
     template: `
       <div class="bg-page-deep p-16">
-        <UiCounter :value="args.value" />
+        <UiCounter
+            :key="args.max"
+            :value="args.value"
+            :max="args.max"
+        />
       </div>
     `,
   }),
@@ -59,12 +63,13 @@ export const OnBackgrounds: Story = {
     layout: 'fullscreen',
     controls: { disable: true },
   },
-  render: () => ({
+  render: (args) => ({
     components: { UiCounter },
     setup() {
       return {
         sections: BACKGROUND_SECTIONS,
         values: VALUES,
+        max: args.max
       }
     },
     template: `
@@ -78,7 +83,7 @@ export const OnBackgrounds: Story = {
         >
           <UiCounter
             v-for="value in values"
-            :key="value"
+            :key="\`\${value}_\${max}\`"
             :value="value"
           />
         </section>
