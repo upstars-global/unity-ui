@@ -83,7 +83,6 @@ const showLeadingLabel = computed(() => Boolean(leadingLabel.value))
       </template>
     </span>
       <slot
-          v-if="variant !== 'elevated'"
           name="icon"
       >
         <UiIcon
