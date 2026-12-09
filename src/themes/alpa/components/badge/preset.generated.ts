@@ -82,6 +82,8 @@ const badge: Partial<Config> = {
                     },
                     '&--secondary': {
                         height: "var(--spacing-16)",
+                        padding: 0,
+                        borderRadius: 0,
                         '&.ui-badge--info': {
                             color: "var(--fg-page-secondary)",
                         },

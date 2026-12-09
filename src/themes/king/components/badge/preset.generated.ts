@@ -68,8 +68,8 @@ const badge: Partial<Config> = {
                             color: "rgb(var(--color-white))",
                         },
                         '&.ui-badge--pending': {
-                            background: "rgb(var(--color-warning-100) / 0.1)",
-                            color: "var(--fg-page-status-warning)",
+                            background: "rgb(var(--color-primary-300) / var(--opacity-10))",
+                            color: "var(--fg-page-brand)",
                         },
                         '&.ui-badge--success': {
                             background: "rgb(var(--color-success-100) / 0.1)",
@@ -82,11 +82,13 @@ const badge: Partial<Config> = {
                     },
                     '&--secondary': {
                         height: "var(--spacing-16)",
+                        padding: 0,
+                        borderRadius: 0,
                         '&.ui-badge--info': {
                             color: "var(--fg-page-secondary)",
                         },
                         '&.ui-badge--pending': {
-                            color: "var(--fg-page-status-warning)",
+                            color: "var(--fg-page-brand)",
                         },
                         '&.ui-badge--success': {
                             color: "var(--fg-page-status-success)",

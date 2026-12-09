@@ -79,6 +79,8 @@ const badge: Partial<Config> = {
                     },
                     '&--secondary': {
                         height: 'var(--component-status-height)',
+                        padding: 0,
+                        borderRadius: 0,
                         '&.ui-badge--info': {
                             color: 'var(--component-status-secondary-fg-info)',
                         },

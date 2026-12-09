@@ -18,12 +18,12 @@ export function formatTimerText(durationValue: duration.Duration) {
     const days = Math.floor(durationValue.asDays())
     const hours = formatTwoDigits(durationValue.hours())
 
-    return `${days}d ${hours}h:${minutes}m`
+    return `${days}d ${hours}:${minutes}`
   }
 
   // Up to 24h inclusive the hours are the total hours (exactly one day is `24h`, not `0h`).
   const hours = formatTwoDigits(Math.floor(durationValue.asHours()))
   const seconds = formatTwoDigits(durationValue.seconds())
 
-  return `${hours}h:${minutes}m:${seconds}s`
+  return `${hours}:${minutes}:${seconds}`
 }
