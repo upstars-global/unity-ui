@@ -16,8 +16,6 @@ defineOptions({
 const props = withDefaults(defineProps<UiModalHeaderStepperProps>(), {
   title: '',
   subtitle: '',
-  steps: 2,
-  currentStep: 1,
   hideCloseButton: false,
   hideBackButton: false,
   modalName: undefined,
