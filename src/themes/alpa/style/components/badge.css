@@ -9,8 +9,8 @@
   --component-badge-elevated-bg: rgb(var(--color-neutral-400) / var(--opacity-40));
   --component-badge-elevated-fg: var(--fg-page-primary);
   --component-badge-personal-fg: var(--color-neutral-500);
-  --component-badge-standart-bg: rgb(var(--color-neutral-200) / var(--opacity-40));
-  --component-badge-standart-fg: var(--fg-page-primary);
+  --component-badge-standard-bg: rgb(var(--color-neutral-200) / var(--opacity-40));
+  --component-badge-standard-fg: var(--fg-page-primary);
 
   /* Sizes */
   --component-badge-accent-radius: var(--radius-full);

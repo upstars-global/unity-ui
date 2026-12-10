@@ -1,7 +1,7 @@
 import type { Dayjs } from 'dayjs'
 import type {UiThemeIconName} from "../../themes/registry.ts";
 
-export const TIMER_VARIANTS = ['filled', 'ghost', 'elevated'] as const
+export const TIMER_VARIANTS = ['standard', 'ghost', 'elevated'] as const
 export const TIMER_PHASES = ['start', 'finish', 'over'] as const
 
 export type TimerVariant = (typeof TIMER_VARIANTS)[number]

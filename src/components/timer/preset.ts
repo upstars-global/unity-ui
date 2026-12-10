@@ -10,8 +10,8 @@ const timer: Partial<Config> = {
                     height: 'var(--component-badge-height-md)',
                     borderRadius: 'var(--component-badge-radius)',
 
-                    '&--filled': {
-                        background: 'var(--component-badge-standart-bg)',
+                    '&--standard': {
+                        background: 'var(--component-badge-standard-bg)',
                         backdropFilter: 'blur(8px)',
                     },
                     '&--elevated': {
@@ -39,7 +39,7 @@ const timer: Partial<Config> = {
                         color: 'var(--component-timer-fg-secondary)',
                     },
                     '&__text': {
-                        color: 'var(--component-badge-standart-fg)',
+                        color: 'var(--component-badge-standard-fg)',
                     },
                     '&--elevated .ui-timer__label, &--elevated .ui-timer__text': {
                         color: 'var(--component-timer-fg-primary)',

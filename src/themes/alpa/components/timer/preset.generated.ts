@@ -13,7 +13,7 @@ const timer: Partial<Config> = {
                     height: "var(--spacing-20)",
                     borderRadius: "var(--radius-full)",
 
-                    '&--filled': {
+                    '&--standard': {
                         background: "rgb(var(--color-neutral-200) / var(--opacity-40))",
                         backdropFilter: 'blur(8px)',
                     },

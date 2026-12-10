@@ -10,7 +10,7 @@ defineOptions({
 })
 
 const props = withDefaults(defineProps<UiTimerProps>(), {
-  variant: 'filled',
+  variant: 'standard',
 })
 
 const attrs = useAttrs()
@@ -22,7 +22,7 @@ const { leadingLabel, resolvedState, timerText } = useTimer({
 
 // Full class names must stay literal so Tailwind can detect them in content and keep them in the generated CSS.
 const VARIANT_CLASSES: Record<TimerVariant, string> = {
-  filled: 'ui-timer--filled',
+  standard: 'ui-timer--standard',
   elevated: 'ui-timer--elevated',
   ghost: 'ui-timer--ghost',
 }

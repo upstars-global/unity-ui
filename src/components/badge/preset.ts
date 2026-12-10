@@ -33,8 +33,8 @@ const badge: Partial<Config> = {
                     },
 
                     '&--standart': {
-                        background: 'var(--component-badge-standart-bg)',
-                        color: 'var(--component-badge-standart-fg)',
+                        background: 'var(--component-badge-standard-bg)',
+                        color: 'var(--component-badge-standard-fg)',
                         backdropFilter: 'blur(8px)',
                     },
                     '&--elevated': {

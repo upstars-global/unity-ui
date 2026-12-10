@@ -90,9 +90,9 @@ type BackgroundSection = {
 }
 
 const BACKGROUND_SECTIONS: BackgroundSection[] = [
-  { name: 'Deep', variants: ['filled', 'ghost'], class: 'bg-page-deep' },
-  { name: 'Surface-alt', variants: ['filled', 'ghost'], class: 'bg-page-surface-alt' },
-  { name: 'Surface', variants: ['filled', 'ghost'], class: 'bg-page-surface' },
+  { name: 'Deep', variants: ['standard', 'ghost'], class: 'bg-page-deep' },
+  { name: 'Surface-alt', variants: ['standard', 'ghost'], class: 'bg-page-surface-alt' },
+  { name: 'Surface', variants: ['standard', 'ghost'], class: 'bg-page-surface' },
   { name: 'Secondary-300', variants: ['elevated'], class: 'bg-secondary-300' },
   {
     name: 'Gradient',
