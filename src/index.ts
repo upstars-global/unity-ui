@@ -19,6 +19,7 @@ export type {
 export { default as toast } from './plugins/toast';
 export { default as UiCard } from './components/card/UiCard.vue';
 export { default as UiTimer } from './components/timer/UiTimer.vue';
+export { default as UiCounter } from './components/counter/UiCounter.vue';
 export { default as UiCarousel } from './components/carousel/UiCarousel.vue';
 export { default as UiCarouselNavigation } from './components/carousel/UiCarouselNavigation.vue';
 export { default as UiCheckbox } from './components/form/basicControls/checkbox/UiCheckbox.vue';
@@ -60,9 +61,12 @@ export type {
   UiTimerConfig,
   UiTimerConfigValue,
   UiTimerExpiredConfig,
-  UiTimerLabels,
   UiTimerProps,
 } from './components/timer/types';
+export type {
+  UiCounterProps,
+  UiCounterSlots,
+} from './components/counter/types';
 export type {
   CheckboxState,
   UiCheckboxProps,
