@@ -1,3 +1,68 @@
+## [1.33.0](https://github.com/upstars-global/unity-ui/compare/v1.32.0...v1.33.0) (2026-12-10)
+
+### 🚀 Features
+
+* UN-3468 migrate to preset-based styling and add counter ([#52](https://github.com/upstars-global/unity-ui/issues/52))
+ ([e62968c](https://github.com/upstars-global/unity-ui/commit/e62968c3aa6cbaf8b992891d52e2a726e04e6906))
+
+
+
+    * feat: UN-3468 migrate to preset-based styling and add counter
+
+    - Replace theme-based badge and timer styling with generated Tailwind presets and CSS tokens
+
+    - Add UiCounter component with max capping and tests
+
+    - Badge: add type/state props, leading/trailing icons; timer: add elevated variant, icon, and per-digit layout
+
+    - Timer: show days without seconds above 24h, and tick once per minute while far from expiry
+
+    - Timer: move expired label into the leading label and drop the custom labels prop
+
+    * feat: UN-3468 migrate to preset-based styling and add counter
+
+    - Replace theme-based badge and timer styling with generated Tailwind presets and CSS tokens
+
+    - Add UiCounter component with max capping and tests
+
+    - Badge: add type/state props, leading/trailing icons; timer: add elevated variant, icon, and per-digit layout
+
+    - Timer: show days without seconds above 24h, and tick once per minute while far from expiry
+
+    - Timer: move expired label into the leading label and drop the custom labels prop
+
+    * feat: UN-3468 migrate to preset-based styling and add counter
+
+    - Replace theme-based badge and timer styling with generated Tailwind presets and CSS tokens
+
+    - Add UiCounter component with max capping and tests
+
+    - Badge: add type/state props, leading/trailing icons; timer: add elevated variant, icon, and per-digit layout
+
+    - Timer: show days without seconds above 24h, and tick once per minute while far from expiry
+
+    - Timer: move expired label into the leading label and drop the custom labels prop
+
+    * feat: UN-3468 restyle pending badges and format timer text
+
+    - Change pending badge colors to brand primary with 10% opacity background.
+
+    - Remove padding and border radius from secondary badges.
+
+    - Drop units from timer text in formatTimerText.
+
+    * fix: UN-3468 derive timer units from total milliseconds
+
+    * feat: UN-3468 rename timer and badge standart variant to standard
+
+    - Rename the timer variant `filled` to `standard` in types, component, preset, stories, and generated themes
+
+    - Rename badge CSS tokens and preset keys from `standart` to `standard` across alpa and king themes
+
+    - Change the UiTimer default variant from `filled` to `standard`
+
+    * feat: UN-3468 rename timer dot phase finish to active
+
 ## [1.32.0](https://github.com/upstars-global/unity-ui/compare/v1.31.0...v1.32.0) (2026-11-27)
 
 ### 🚀 Features
