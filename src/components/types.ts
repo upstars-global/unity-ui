@@ -13,7 +13,6 @@ import type {BaseNotificationUiOptimized} from "./notifications/baseNotification
 import type {InlineNotificationUiOptimized} from "./notifications/inlineNotification/theme.ts";
 import type { ToastUiOptimized } from './notifications/toast/theme.ts';
 import type { RadialProgressUiOptimized } from './progress/radial/theme';
-import type { LinearProgressUiOptimized } from './progress/linear/theme';
 import type { CheckboxUiOptimized } from './form/basicControls/checkbox/theme';
 import type { RadioButtonUiOptimized } from './form/basicControls/radioButton/theme';
 import type { SwitcherUiOptimized } from './form/basicControls/switcher/theme';
@@ -40,7 +39,6 @@ export interface AppConfig<TIconName extends string = string> {
     readMore?: ReadMoreUiOptimized
     radialProgress?: RadialProgressUiOptimized
     toast?: ToastUiOptimized
-    linearProgress?: LinearProgressUiOptimized
     checkbox: CheckboxUiOptimized
     radioButton: RadioButtonUiOptimized
     switcher: SwitcherUiOptimized

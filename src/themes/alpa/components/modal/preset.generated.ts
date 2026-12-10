@@ -88,7 +88,7 @@ const modal: Partial<Config> = {
           borderTopRightRadius: "var(--radius-24)",
           boxShadow: "0 0 16px 0 var(--fg-effect-shadow-default), 0 0 4px 2px var(--fg-effect-shadow-default)",
 
-      '@screen md': {
+          '@screen md': {
             width: DESKTOP_WIDTH,
             borderRadius: "var(--radius-24)",
           },

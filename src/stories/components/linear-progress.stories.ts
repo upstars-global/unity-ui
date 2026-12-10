@@ -33,14 +33,17 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {
+  parameters: {
+    layout: 'fullscreen',
+  },
   render: (args) => ({
     components: { UiProgressBar },
     setup() {
       return { args }
     },
     template: `
-      <div class="bg-page-deep p-6 flex flex-col gap-4">
-        <div class="w-full rounded-3xl border border-white/10 bg-page-surface p-6">
+      <div class="bg-page-deep p-16 flex flex-col gap-16">
+        <div class="w-full rounded-3xl border border-white/10 bg-page-surface p-16">
           <UiProgressBar :progress="args.progress">
             <template #top>
               <div class="flex items-center justify-between">
@@ -55,14 +58,14 @@ export const Playground: Story = {
           </UiProgressBar>
         </div>
 
-        <div class="w-full rounded-3xl border border-white/10 bg-page-surface p-6">
+        <div class="w-full rounded-3xl border border-white/10 bg-page-surface p-16">
           <UiProgressBar :progress="args.progress">
             <template #left>
               {{ args.progress }}%
             </template>
           </UiProgressBar>
         </div>
-        <div class="w-full rounded-3xl border border-white/10 bg-page-surface p-6">
+        <div class="w-full rounded-3xl border border-white/10 bg-page-surface p-16">
           <UiProgressBar :progress="args.progress">
             <template #bottom>
               <div class="flex items-center justify-between">

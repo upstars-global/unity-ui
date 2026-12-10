@@ -15,7 +15,6 @@ import radialProgressTheme from './components/radial/theme.generated';
 import toastTheme from './components/toast/theme.generated';
 import { allIcons, icons, type UiIconName } from './icons/config';
 import inlineNotificationTheme from "./components/inlineNotification/theme.generated.ts";
-import linearProgressTheme from "./components/linear/theme.generated.ts";
 import checkboxTheme from './components/checkbox/theme.generated';
 import radioButtonTheme from './components/radioButton/theme.generated';
 import switcherTheme from './components/switcher/theme.generated';
@@ -39,7 +38,6 @@ const appConfig: AppConfig<UiIconName> = {
     radialProgress: radialProgressTheme,
     readMore: readMoreTheme,
     toast: toastTheme,
-    linearProgress: linearProgressTheme,
     checkbox: checkboxTheme,
     radioButton: radioButtonTheme,
     switcher: switcherTheme,
