@@ -132,6 +132,7 @@
   --gradient-gr-2-color-2: rgb(113 45 245);
   --unnamed-token: rgb(0 0 0 / 0);
   --gradient-personal: 90deg, rgb(var(--color-primary-300)) 0%, rgb(var(--color-primary-400)) 100%;
+  --gradient-gr-1: 90deg, var(--gradient-gr-1-color-1) 0%, var(--gradient-gr-1-color-2) 100%;
 
   /* Sizes */
   --blur-16: 1rem;
