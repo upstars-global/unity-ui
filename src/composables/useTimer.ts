@@ -64,7 +64,7 @@ export function useTimer(options: UseTimerOptions) {
 
     return {
       label: options.config.value.finishAt.label,
-      phase: 'finish',
+      phase: 'active',
       target: finishAt,
     }
   })

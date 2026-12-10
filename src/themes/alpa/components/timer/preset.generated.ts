@@ -27,7 +27,7 @@ const timer: Partial<Config> = {
                         '&--start': {
                             background: "var(--fg-page-link-default)",
                         },
-                        '&--finish': {
+                        '&--active': {
                             background: "var(--fg-page-status-success)",
                         },
                         '&--over': {

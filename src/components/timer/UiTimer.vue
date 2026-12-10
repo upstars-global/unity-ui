@@ -28,7 +28,7 @@ const VARIANT_CLASSES: Record<TimerVariant, string> = {
 }
 const DOT_STATE_CLASSES: Record<TimerPhase, string> = {
   start: 'ui-timer__dot--start',
-  finish: 'ui-timer__dot--finish',
+  active: 'ui-timer__dot--active',
   over: 'ui-timer__dot--over',
 }
 
