@@ -1,0 +1,6 @@
+:root[data-product="king"] {
+    --radius-stepper: var(--radius-full);
+
+    --component-stepper-selected-bg: rgb(var(--color-primary-300));
+    --component-stepper-default-bg: var(--color-neutral-200-40);
+}

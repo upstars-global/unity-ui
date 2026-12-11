@@ -5,11 +5,12 @@ import UiButton from '../../components/button/UiButton.vue'
 import UiIcon from '../../components/icon/UiIcon.vue'
 import ModalCommonSlot from '../../components/modal/ModalCommonSlot.vue'
 import UiModalHeaderDefault from '../../components/modal/headers/default/UiModalHeaderDefault.vue'
+import UiModalHeaderStepper from '../../components/modal/headers/stepper/UiModalHeaderStepper.vue'
 import type { IModalOptions } from '../../components/modal/types'
 import modalApi from '../../plugins/modal'
 
 export type ModalStoryFooter = 'slot' | 'single' | 'horizontal' | 'vertical'
-export type ModalStoryHeader = 'title' | 'back' | 'logo' | 'custom'
+export type ModalStoryHeader = 'title' | 'back' | 'logo' | 'custom' | 'stepper'
 export type ModalStoryContentVariant = 'compact' | 'short' | 'long' | 'list' | 'dynamic' | 'sections'
 
 export interface ModalStoryOptions extends IModalOptions {
@@ -68,6 +69,28 @@ const paragraphs = computed(() => {
   }
 })
 
+// `stepper` header: the back arrow goes one step back, the close icon closes the modal
+const STEPS_AMOUNT = 4
+const currentStep = ref(1)
+
+function onStepperBack(step: number) {
+  currentStep.value = step
+}
+
+function onPrimary() {
+  // `Next` adds a step; the last step has nothing further, so it closes
+  if (headerVariant.value !== 'stepper') {
+    close()
+    return
+  }
+
+  if (currentStep.value < STEPS_AMOUNT) {
+    currentStep.value += 1
+  } else {
+    close()
+  }
+}
+
 function close() {
   modalApi.close({ name: props.modal.name, clickOnCloseButton: true })
 }
@@ -77,7 +100,7 @@ function close() {
   <ModalCommonSlot
     :modal="modal"
     @click-close-button="close"
-    @click-primary="close"
+    @click-primary="onPrimary"
     @click-secondary="close"
   >
     <!-- Header: left area — back arrow -->
@@ -122,6 +145,23 @@ function close() {
           </span>
         </template>
       </UiModalHeaderDefault>
+    </template>
+
+    <!-- Header: whole header replaced with the stepper header -->
+    <template
+      v-else-if="headerVariant === 'stepper'"
+      #header
+    >
+      <UiModalHeaderStepper
+        :title="modal.title"
+        subtitle="Step description"
+        :steps="STEPS_AMOUNT"
+        :current-step="currentStep"
+        :hide-close-button="modal.hideCloseButton"
+        :modal-name="modal.name"
+        @back="onStepperBack"
+        @close="close"
+      />
     </template>
 
     <!-- Header/footer bring their own padding; without them the content keeps the same offset -->
