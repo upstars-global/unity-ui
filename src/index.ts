@@ -9,6 +9,7 @@ export { useInputSuggest } from './composables/useInputSuggest';
 export { getThemeConfig } from './themes/registry';
 export { default as modal } from './plugins/modal';
 export { default as UiModalHeaderDefault } from './components/modal/headers/default/UiModalHeaderDefault.vue';
+export { default as UiModalHeaderStepper } from './components/modal/headers/stepper/UiModalHeaderStepper.vue';
 export { default as UiModalFooterDefault } from './components/modal/footers/default/UiModalFooterDefault.vue';
 export { MODAL_FOOTER_DEFAULT_TYPES } from './components/modal/footers/default/types';
 export type {
@@ -16,6 +17,11 @@ export type {
   UiModalHeaderDefaultProps,
   UiModalHeaderDefaultSlots,
 } from './components/modal/headers/default/types';
+export type {
+  UiModalHeaderStepperEmits,
+  UiModalHeaderStepperProps,
+  UiModalHeaderStepperSlots,
+} from './components/modal/headers/stepper/types';
 export { default as toast } from './plugins/toast';
 export { default as UiCard } from './components/card/UiCard.vue';
 export { default as UiTimer } from './components/timer/UiTimer.vue';
@@ -125,3 +131,4 @@ export type {
 export type { UiToastClosePayload, UiToastEventBus, UiToastItem } from './components/notifications/toast/types';
 export type { SMCNotificationEmits, SMCNotificationProps, SMCNotificationSlots } from './components/notifications/smcNotification/types';
 export type { Dayjs } from 'dayjs';
+export { default as UiStepper } from './components/stepper/UiStepper.vue';

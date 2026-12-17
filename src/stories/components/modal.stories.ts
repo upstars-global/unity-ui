@@ -29,7 +29,7 @@ type ModalStoryArgs = {
 }
 
 const FOOTER_TYPES: ModalStoryFooter[] = ['slot', 'single', 'horizontal', 'vertical']
-const HEADER_VARIANTS: ModalStoryHeader[] = ['title', 'back', 'logo', 'custom']
+const HEADER_VARIANTS: ModalStoryHeader[] = ['title', 'back', 'logo', 'custom', 'stepper']
 const CONTENT_VARIANTS: ModalStoryContentVariant[] = ['compact', 'short', 'long', 'list', 'dynamic', 'sections']
 
 const meta = {
@@ -164,6 +164,7 @@ export const Playground: Story = {
             { label: 'Arrow back', open: show({ name: 'header-back', title: 'Arrow back', headerVariant: 'back' }) },
             { label: 'Logo', open: show({ name: 'header-logo', title: 'Logo', headerVariant: 'logo' }) },
             { label: 'Custom title slot', open: show({ name: 'header-custom', title: 'Custom title', headerVariant: 'custom' }) },
+            { label: 'Stepper', open: show({ name: 'header-stepper', title: 'Title', headerVariant: 'stepper', footerType: 'single', footer: { type: 'single', primaryLabel: 'Next' } }) },
             { label: 'Without close', open: show({ name: 'header-no-close', title: 'Without close button', hideCloseButton: true }) },
             { label: 'No header', open: show({ name: 'header-none', hideHeaderToolbar: true }) },
           ],
