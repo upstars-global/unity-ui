@@ -19,7 +19,7 @@ const stepper: Partial<Config> = {
             minWidth: '1px',
             height: '0.25rem',
             borderRadius: "var(--radius-full)",
-            background: "rgb(var(--color-neutral-200)/ var(--opacity-60))",
+            background: "rgb(var(--color-neutral-200)/ var(--opacity-70))",
             transitionProperty: 'background',
             transitionDuration: '0.3s',
 

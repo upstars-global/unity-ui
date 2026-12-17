@@ -60,14 +60,21 @@ function onClose(event: MouseEvent) {
         </slot>
       </div>
 
-      <div class="ui-modal-header-stepper__texts">
-        <p class="ui-modal-header-stepper__title">{{ title }}</p>
-        <p
-          v-if="subtitle"
-          class="ui-modal-header-stepper__subtitle"
-        >
-          {{ subtitle }}
-        </p>
+      <div class="ui-modal-header-stepper__body">
+        <div class="ui-modal-header-stepper__texts">
+          <p class="ui-modal-header-stepper__title">{{ title }}</p>
+          <p
+            v-if="subtitle"
+            class="ui-modal-header-stepper__subtitle"
+          >
+            {{ subtitle }}
+          </p>
+        </div>
+        <UiStepper
+            :steps="steps"
+            :current="currentStep"
+            class="ui-modal-header-stepper__stepper"
+        />
       </div>
 
       <div class="ui-modal-header-stepper__side">
@@ -88,9 +95,5 @@ function onClose(event: MouseEvent) {
       </div>
     </div>
 
-    <UiStepper
-      :steps="steps"
-      :current="currentStep"
-    />
   </div>
 </template>

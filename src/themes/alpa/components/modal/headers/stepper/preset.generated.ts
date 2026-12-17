@@ -38,9 +38,15 @@ const modalHeaderStepper: Partial<Config> = {
             color: "var(--fg-page-secondary)",
           },
 
-          '&__texts': {
+          '&__body': {
             display: 'flex',
             flex: '1 1 0',
+            flexDirection: 'column',
+            gap: "var(--radius-4)",
+          },
+
+          '&__texts': {
+            display: 'flex',
             minWidth: '0',
             flexDirection: 'column',
             alignItems: 'center',

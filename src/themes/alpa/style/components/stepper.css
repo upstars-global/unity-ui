@@ -2,5 +2,5 @@
     --radius-stepper: var(--radius-full);
 
     --component-stepper-selected-bg: rgb(var(--color-warning-100));
-    --component-stepper-default-bg: rgb(var(--color-neutral-200)/ var(--opacity-60));
+    --component-stepper-default-bg: rgb(var(--color-neutral-200)/ var(--opacity-70));
 }
