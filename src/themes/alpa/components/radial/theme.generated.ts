@@ -5,7 +5,7 @@ const button = {
     "base": "relative flex items-center justify-center",
     "slots": {
         "svg": "relative z-10 h-full w-full",
-        "trail": "stroke-neutral-300",
+        "trail": "stroke-neutral-200/40",
         "line": "stroke-primary-300",
         "content": "absolute inset-0 flex items-center justify-center rounded-full bg-transparent"
     }

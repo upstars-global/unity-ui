@@ -13,7 +13,7 @@ const linearProgress: Partial<Config> = {
 
           '.ui-progress-bar__full': {
             '@apply h-8 w-full overflow-hidden': {},
-            background: "rgb(var(--color-neutral-300) / 1)",
+            background: "rgb(var(--color-neutral-200) / 0.4)",
             borderRadius: "var(--radius-full)",
           },
 
