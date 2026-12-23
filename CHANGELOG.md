@@ -1,3 +1,24 @@
+## [1.35.0](https://github.com/upstars-global/unity-ui/compare/v1.34.0...v1.35.0) (2026-12-23)
+
+### 🚀 Features
+
+* **linear-progress:** UN-3477 move progress bar styles to tailwi… ([#54](https://github.com/upstars-global/unity-ui/issues/54))
+ ([4976273](https://github.com/upstars-global/unity-ui/commit/497627369d052eb4437a552e5f9383ac405b75bf))
+
+
+
+    * feat(linear-progress): UN-3477 move progress bar styles to tailwind preset
+
+    - Replace theme.ts/theme.generated.ts token classes with a tailwind component preset (preset.ts and generated presets for alpa and king)
+
+    - Add gradient-gr-1 gradient token and color preset entry
+
+    - Remove linearProgress from AppConfig, themes and component wiring; UiProgressBar now uses ui-progress-bar class names
+
+    - Update linear-progress story spacing and add fullscreen layout
+
+    * feat(linear-progress): UN-3477 adjust progress track color to neutral-200 with opacity
+
 ## [1.34.0](https://github.com/upstars-global/unity-ui/compare/v1.33.0...v1.34.0) (2026-12-17)
 
 ### 🚀 Features
