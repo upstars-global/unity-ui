@@ -85,6 +85,8 @@
     --gradient-personal-color-2: rgb(115 255 112);
     --component-card-gradient-from: rgb(208, 255, 253);
     --component-card-gradient-to: rgba(189 245 255);
+    --gradient-gr-2-color-1: #D0FFFD;
+    --gradient-gr-2-color-2: #BDF5FF;
     --fg-effect-shadow-default: rgb(var(--color-neutral-600) / 0.1);
 
     --bg-page-deep: rgb(var(--color-neutral-50));
@@ -103,6 +105,8 @@
     --fg-page-status-success: rgb(var(--color-success-100));
     --fg-page-status-warning: rgb(var(--color-warning-100));
     --component-other-scroll: var(--color-neutral-300-80);
+
+
 
     --gradient-transparent: 180deg, var(--gradient-transparent-color-1) 25%, var(--gradient-transparent-color-2) 100%;
     --gradient-personal: 90deg, var(--gradient-personal-color-1) 0%, var(--gradient-personal-color-2) 100%;

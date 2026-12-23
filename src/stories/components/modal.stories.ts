@@ -29,7 +29,7 @@ type ModalStoryArgs = {
 }
 
 const FOOTER_TYPES: ModalStoryFooter[] = ['slot', 'single', 'horizontal', 'vertical']
-const HEADER_VARIANTS: ModalStoryHeader[] = ['title', 'back', 'logo', 'custom']
+const HEADER_VARIANTS: ModalStoryHeader[] = ['title', 'back', 'logo', 'custom', 'stepper']
 const CONTENT_VARIANTS: ModalStoryContentVariant[] = ['compact', 'short', 'long', 'list', 'dynamic', 'sections']
 
 const meta = {
@@ -74,25 +74,25 @@ const CARD_ROWS = [
   {
     title: 'Active promotions',
     cards: [
-      { name: 'Welcome bonus', badge: 'status-success', label: 'ACTIVE', progress: 72, note: '72% wagered' },
-      { name: 'Weekly cashback', badge: 'navigation-new', label: 'NEW', progress: 30, note: '30% completed' },
-      { name: 'Free spins', badge: 'status-warning', label: 'ENDING', progress: 91, note: 'Ends in 2 days' },
+      { name: 'Welcome bonus', badge: { type: 'primary', state: 'success' }, label: 'ACTIVE', progress: 72, note: '72% wagered' },
+      { name: 'Weekly cashback', badge: { type: 'accent' }, label: 'NEW', progress: 30, note: '30% completed' },
+      { name: 'Free spins', badge: { type: 'primary', state: 'pending' }, label: 'ENDING', progress: 91, note: 'Ends in 2 days' },
     ],
   },
   {
     title: 'Tournaments',
     cards: [
-      { name: 'Slots race', badge: 'navigation-default', label: 'LIVE', progress: 45, note: 'Rank #128' },
-      { name: 'Live casino cup', badge: 'neutral', label: 'SOON', progress: 0, note: 'Starts tomorrow' },
-      { name: 'Jackpot drop', badge: 'status-error', label: 'CLOSED', progress: 100, note: 'Finished' },
+      { name: 'Slots race', badge: { type: 'brand' }, label: 'LIVE', progress: 45, note: 'Rank #128' },
+      { name: 'Live casino cup', badge: { type: 'standart' }, label: 'SOON', progress: 0, note: 'Starts tomorrow' },
+      { name: 'Jackpot drop', badge: { type: 'primary', state: 'error' }, label: 'CLOSED', progress: 100, note: 'Finished' },
     ],
   },
   {
     title: 'Missions',
     cards: [
-      { name: 'Daily login', badge: 'status-success', label: 'DONE', progress: 100, note: '7 / 7 days' },
-      { name: 'Make a deposit', badge: 'personal', label: 'FOR YOU', progress: 10, note: '1 / 10 steps' },
-      { name: 'Verify profile', badge: 'status-warning', label: 'PENDING', progress: 50, note: 'Step 2 of 4' },
+      { name: 'Daily login', badge: { type: 'primary', state: 'success' }, label: 'DONE', progress: 100, note: '7 / 7 days' },
+      { name: 'Make a deposit', badge: { type: 'personal' }, label: 'FOR YOU', progress: 10, note: '1 / 10 steps' },
+      { name: 'Verify profile', badge: { type: 'primary', state: 'pending' }, label: 'PENDING', progress: 50, note: 'Step 2 of 4' },
     ],
   },
 ]
@@ -164,6 +164,7 @@ export const Playground: Story = {
             { label: 'Arrow back', open: show({ name: 'header-back', title: 'Arrow back', headerVariant: 'back' }) },
             { label: 'Logo', open: show({ name: 'header-logo', title: 'Logo', headerVariant: 'logo' }) },
             { label: 'Custom title slot', open: show({ name: 'header-custom', title: 'Custom title', headerVariant: 'custom' }) },
+            { label: 'Stepper', open: show({ name: 'header-stepper', title: 'Title', headerVariant: 'stepper', footerType: 'single', footer: { type: 'single', primaryLabel: 'Next' } }) },
             { label: 'Without close', open: show({ name: 'header-no-close', title: 'Without close button', hideCloseButton: true }) },
             { label: 'No header', open: show({ name: 'header-none', hideHeaderToolbar: true }) },
           ],
@@ -204,15 +205,15 @@ export const Playground: Story = {
               </p>
             </div>
             <div class="flex items-center gap-8">
-              <UiBadge variant="status-success" label="ONLINE" />
-              <UiBadge variant="personal" label="VIP" />
+              <UiBadge type="primary" state="success" label="ONLINE" />
+              <UiBadge type="personal" label="VIP" />
             </div>
           </header>
 
           <UiCard variant="gradient">
             <div class="flex flex-col gap-16 py-16 md:py-24">
               <div class="flex flex-wrap items-center gap-8">
-                <UiBadge variant="navigation-new" label="NEW" />
+                <UiBadge type="accent" label="NEW" />
                 <span class="text-caption text-page-secondary">Modal launcher</span>
               </div>
               <h2 class="text-title-md">Open a modal</h2>
@@ -244,7 +245,7 @@ export const Playground: Story = {
                 <div class="flex flex-col gap-12 p-16">
                   <div class="flex items-center justify-between gap-8">
                     <span class="text-subtitle">{{ card.name }}</span>
-                    <UiBadge :variant="card.badge" :label="card.label" />
+                    <UiBadge v-bind="card.badge" :label="card.label" />
                   </div>
                   <UiProgressBar :progress="card.progress" />
                   <span class="text-caption text-page-secondary">{{ card.note }}</span>

@@ -1,0 +1,13 @@
+/* Generated from local Figma variables and paint styles. Do not edit manually. */
+
+:root[data-product="alpa"] {
+  /* Foreground / Background */
+  --component-timer-elevated-bg: rgb(var(--color-neutral-400) / var(--opacity-40));
+  --component-timer-fg-primary: var(--fg-page-primary);
+  --component-timer-fg-secondary: var(--fg-page-secondary);
+  --component-timer-standart-bg: rgb(var(--color-neutral-200) / var(--opacity-40));
+
+  /* Sizes */
+  --component-timer-height: var(--spacing-20);
+  --component-timer-radius: var(--radius-full);
+}

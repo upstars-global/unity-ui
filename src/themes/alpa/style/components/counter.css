@@ -1,0 +1,11 @@
+/* Generated from local Figma variables and paint styles. Do not edit manually. */
+
+:root[data-product="alpa"] {
+  /* Foreground / Background */
+  --component-counter-bg: var(--color-primary-300);
+  --component-counter-fg: var(--color-neutral-500);
+
+  /* Sizes */
+  --component-counter-height: var(--spacing-16);
+  --component-counter-radius: var(--radius-full);
+}

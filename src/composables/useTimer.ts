@@ -9,22 +9,14 @@ import {
   watch,
   type Ref,
 } from 'vue'
-import { formatTimerText } from '../helpers/formatTimerText'
-import type { TimerPhase, UiTimerConfig, UiTimerLabels } from '../components/timer/types'
+import { formatTimerText, TIMER_DAY_MS } from '../helpers/formatTimerText'
+import type { TimerPhase, UiTimerConfig } from '../components/timer/types'
 
 dayjs.extend(duration)
 dayjs.extend(utc)
 
-const DEFAULT_LABELS: Required<UiTimerLabels> = {
-  d: 'd',
-  h: 'h',
-  m: 'm',
-  s: 's',
-}
-
 type UseTimerOptions = {
   config: Ref<UiTimerConfig>
-  labels?: UiTimerLabels
 }
 
 type ResolvedPhase = {
@@ -35,12 +27,8 @@ type ResolvedPhase = {
 
 export function useTimer(options: UseTimerOptions) {
   const currentTime = ref(dayjs.utc())
-  let intervalId: number | null = null
-
-  const resolvedLabels = computed<Required<UiTimerLabels>>(() => ({
-    ...DEFAULT_LABELS,
-    ...options.labels,
-  }))
+  let timeoutId: ReturnType<typeof setTimeout> | null = null
+  let isMounted = false
 
   const timeline = computed(() => {
     const startAt = options.config.value.startAt?.value?.utc()
@@ -76,7 +64,7 @@ export function useTimer(options: UseTimerOptions) {
 
     return {
       label: options.config.value.finishAt.label,
-      phase: 'finish',
+      phase: 'active',
       target: finishAt,
     }
   })
@@ -94,47 +82,66 @@ export function useTimer(options: UseTimerOptions) {
   const remainingDuration = computed(() => dayjs.duration(remainingMs.value))
   const resolvedState = computed<TimerPhase>(() => currentPhase.value.phase)
   const isExpired = computed(() => resolvedState.value === 'over')
-  const leadingLabel = computed(() => {
+  // For the `over` phase the label is `expired.label`: there is no countdown value to show.
+  const leadingLabel = computed(() => currentPhase.value.label)
+
+  const timerText = computed(() => {
     if (isExpired.value) {
       return ''
     }
 
-    return currentPhase.value.label
-  })
-
-  const timerText = computed(() => {
-    if (isExpired.value) {
-      return options.config.value.expired.label
-    }
-
-    return formatTimerText(remainingDuration.value, resolvedLabels.value)
+    return formatTimerText(remainingDuration.value)
   })
 
   function syncRemainingTime() {
     currentTime.value = dayjs.utc()
   }
 
-  function startTicker() {
-    syncRemainingTime()
+  /**
+   * Every second while a day or less is left (the text shows seconds).
+   * Above a day the text has no seconds, so wake up only when the minute changes
+   * or when the remaining time drops to one day (the format switches).
+   */
+  function getNextTickDelay() {
+    const remaining = remainingMs.value
 
-    if (intervalId !== null) {
-      globalThis.clearInterval(intervalId)
+    if (remaining <= TIMER_DAY_MS) {
+      return 1000
     }
 
-    intervalId = globalThis.setInterval(syncRemainingTime, 1000)
+    return Math.min(remaining - TIMER_DAY_MS, remaining % 60_000) + 1
   }
 
   function stopTicker() {
-    if (intervalId !== null) {
-      globalThis.clearInterval(intervalId)
-      intervalId = null
+    if (timeoutId !== null) {
+      clearTimeout(timeoutId)
+      timeoutId = null
     }
   }
 
-  watch(() => options.config.value, syncRemainingTime, { immediate: true, deep: true })
+  function tick() {
+    stopTicker()
+    syncRemainingTime()
+
+    // Nothing left to count down: the config watcher restarts the ticker if it changes.
+    if (isExpired.value) {
+      return
+    }
+
+    timeoutId = setTimeout(tick, getNextTickDelay())
+  }
+
+  watch(() => options.config.value, () => {
+    syncRemainingTime()
+
+    if (isMounted) {
+      tick()
+    }
+  }, { immediate: true, deep: true })
 
   onMounted(() => {
-    startTicker()
+    isMounted = true
+    tick()
   })
 
   onBeforeUnmount(() => {

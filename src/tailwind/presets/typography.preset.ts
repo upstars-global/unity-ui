@@ -74,6 +74,14 @@ const typographyFontSize: NonNullable<Config['theme']>['fontSize'] = {
             fontWeight: 'var(--text-fontweight-medium)',
         },
     ],
+    'tiny-caps': [
+        'var(--text-tiny-fontsize)',
+        {
+            lineHeight: 'var(--text-tiny-caps-lineheight)',
+            letterSpacing: 'var(--text-letterspacing-caps)',
+            fontWeight: 'var(--text-fontweight-medium)',
+        },
+    ],
     'button-xl': [
         'var(--text-button-label-xl-fontsize)',
         {
