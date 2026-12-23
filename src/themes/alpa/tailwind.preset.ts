@@ -17,6 +17,7 @@ import switcherPreset from './components/switcher/preset.generated.ts'
 import smcNotificationPreset from './components/smcNotification/preset.generated.ts'
 import timerPreset from './components/timer/preset.generated.ts'
 import counterPreset from './components/counter/preset.generated.ts'
+import linearProgressPreset from './components/linear/preset.generated.ts'
 import textAreaPreset from './components/textArea/preset.generated.ts'
 
 const preset: Partial<Config> = {
@@ -39,6 +40,7 @@ const preset: Partial<Config> = {
     ...(textAreaPreset.plugins ?? []),
     ...(timerPreset.plugins ?? []),
     ...(counterPreset.plugins ?? []),
+    ...(linearProgressPreset.plugins ?? []),
   ],
 }
 

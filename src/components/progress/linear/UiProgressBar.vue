@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { UiLinearProgressProps } from './types.ts'
-import { useAppConfig } from '../../../composables/useAppConfig'
 
 defineOptions({
   name: 'ProgressBar',
@@ -10,20 +9,17 @@ withDefaults(defineProps<UiLinearProgressProps>(), {
   progress: 0,
 })
 
-const appConfig = useAppConfig()
-const linearProgressTheme = appConfig.components?.linearProgress
-
 </script>
 
 <template>
-  <div :class="linearProgressTheme.base">
+  <div class="ui-progress-bar">
     <slot name="top" />
     <div class="flex items-center gap-2">
       <div
-          :class="linearProgressTheme.full"
+          class="ui-progress-bar__full"
       >
         <div
-            :class="linearProgressTheme.progress"
+            class="ui-progress-bar__progress"
             :style="{width: progress + '%'}"
         />
       </div>

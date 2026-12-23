@@ -60,6 +60,7 @@ const preset: Partial<Config> = {
                 'gradient-transparent': 'linear-gradient(var(--gradient-transparent))',
                 'gradient-personal': 'linear-gradient(var(--gradient-personal))',
                 'gradient-card': 'linear-gradient(var(--gradient-card))',
+                'gradient-gr-1': 'linear-gradient(var(--gradient-gr-1))',
             },
             boxShadow: {
                 'fg-default': 'var(--shadow-fg-default)',

@@ -1,7 +1,7 @@
 :root[data-product="alpa"] {
     --radius-progress: var(--radius-full);
 
-    --component-progress-bg: var(--color-neutral-300);
+    --component-progress-bg: var(--color-neutral-200-40);
     --component-progress-brand: var(--color-primary-300);
     --component-progress-default: var(--color-success-100);
     --component-progress-fg-primary: var(--fg-page-primary);
